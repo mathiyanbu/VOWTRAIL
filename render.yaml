@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vowtrail
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: DB_PATH
+        value: /var/data/vowtrail.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+    disk:
+      name: vowtrail-data
+      mountPath: /var/data
+      sizeGB: 1
